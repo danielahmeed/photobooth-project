@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Miniature Photo Booth - Capture and Print Photos">
+    
+    <title>Photo Booth</title>
+    
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Photo Booth</h1>
+            <div class="status-bar">
+                <div class="printer-status">
+                    <span id="printer-status">Printer: Not connected</span>
+                </div>
+                <div class="connection-status">
+                    <span id="connection-status">●</span>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="camera-container">
+                <video id="camera-preview" autoplay playsinline></video>
+                <canvas id="capture-canvas" style="display: none;"></canvas>
+            </div>
+            
+            <div class="controls">
+                <button id="capture-btn" class="capture-button">
+                    <span class="capture-icon">●</span>
+                </button>
+                
+                <div class="action-buttons">
+                    <button id="retake-btn" class="secondary-button" style="display: none;">
+                        Retake
+                    </button>
+                    <button id="print-btn" class="primary-button" style="display: none;">
+                        Print
+                    </button>
+                </div>
+            </div>
+            
+            <div class="preview-container" style="display: none;">
+                <img id="preview-image" alt="Preview">
+            </div>
+            
+            <div class="print-progress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <p>Sending to printer...</p>
+            </div>
+        </main>
+        
+        <footer>
+            <button id="connect-printer" class="secondary-button">
+                Connect Printer
+            </button>
+        </footer>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/main.js" type="module"></script>
+</body>
+</html>
